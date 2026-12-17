@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CA Final Study Tracker — Nov 2027</title><link rel="stylesheet" href="styles.css">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CA Final Study Tracker</title><link rel="stylesheet" href="styles.css">
 <script>
 (function(){try{if(localStorage.getItem("ca-final-theme")==="dark")document.documentElement.classList.add("dark-pending");}catch(e){}})();
 </script>
@@ -7,27 +7,30 @@
 </head>
 <body>
 <div id="app">
-<aside class="sidebar"><div class="brand"><div class="brand-mark">CA</div><div><b>Final 2027</b><small>Study Tracker</small></div></div>
-<nav>
-<button class="nav active" data-view="dashboard">⌂ Dashboard</button>
-<button class="nav" data-view="study">✓ Study</button>
-<button class="nav" data-view="subjects">▦ Subjects</button>
-<button class="nav" data-view="revisions">↻ Revisions</button>
-<button class="nav" data-view="hours">⏱ Hours</button>
-<button class="nav" data-view="week">📊 Week</button>
-<button class="nav" data-view="calendar">📅 Calendar</button>
-<button class="nav" data-view="timer">⏲ Timer</button>
-<button class="nav" data-view="resources">🔗 Resources</button>
-<button class="nav" data-view="planner">▣ Planner</button>
-<button class="nav" data-view="settings">⚙ Settings</button>
-</nav>
-<div class="side-bottom"><b>NOV 2027</b><button id="backup">Export Backup</button></div></aside>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">CA</div><div><b>Final</b><small>Study</small></div></div>
+  <nav>
+    <button class="nav active" data-view="dashboard">Home</button>
+    <button class="nav" data-view="study">Study</button>
+    <button class="nav" data-view="revisions">Revisions</button>
+    <button class="nav" data-view="timer">Timer</button>
+    <button class="nav" data-view="hours">Hours</button>
+    <button class="nav" data-view="calendar">Calendar</button>
+    <button class="nav" data-view="settings">Settings</button>
+  </nav>
+  <div class="side-bottom">
+    <button type="button" class="side-link" onclick="setView('planner')">Today's plan</button>
+    <button type="button" class="side-link" onclick="setView('subjects')">Subjects</button>
+    <button type="button" class="side-link" onclick="setView('week')">Week review</button>
+    <button id="backup">Export</button>
+  </div>
+</aside>
 <main>
 <header>
-  <div><small>CA FINAL</small><h1 id="title">Dashboard</h1></div>
+  <div><small>CA FINAL</small><h1 id="title">Home</h1></div>
   <div class="header-actions">
-    <button type="button" id="themeToggle" title="Toggle dark mode">◐</button>
-    <button id="quick">+ Add Study</button>
+    <button type="button" id="themeToggle" title="Dark mode">◐</button>
+    <button id="quick">+ Add</button>
   </div>
 </header>
 <section id="content"></section>
@@ -46,5 +49,6 @@
 <script src="app-targets.js"></script>
 <script src="app-streak-sound.js"></script>
 <script src="app-calendar.js"></script>
+<script src="app-simple-ui.js"></script>
 <script src="app-theme.js"></script>
 </body></html>
