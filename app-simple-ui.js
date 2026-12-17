@@ -3,7 +3,7 @@
   var VIEW_KEY = "ca-final-last-view";
   var ALLOWED = {
     dashboard:1, study:1, subjects:1, revisions:1, hours:1, week:1,
-    calendar:1, timer:1, resources:1, planner:1, settings:1
+    calendar:1, timer:1, resources:1, planner:1, settings:1, targets:1
   };
 
   function saveView(v){
@@ -123,7 +123,7 @@
     html += '<button type="button" class="simple-link" onclick="setView(\'study\')">All study</button>';
     html += '<button type="button" class="simple-link" onclick="setView(\'planner\')">Today plan</button>';
     html += '<button type="button" class="simple-link" onclick="setView(\'subjects\')">Subjects</button>';
-    html += '<button type="button" class="simple-link" onclick="setView(\'settings\')">Targets</button>';
+    html += '<button type="button" class="simple-link" onclick="setView(\'targets\')">Targets</button>';
     html += '</div>';
 
     document.getElementById("content").innerHTML = html;
