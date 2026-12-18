@@ -38,7 +38,7 @@
 </main>
 </div>
 <div id="modal"></div>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://<scrubbed-url-domain>/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="app.js"></script>
 <script src="app-tz.js"></script>
 <script src="app-timer.js"></script>
@@ -58,4 +58,41 @@
 <script src="app-clean-lectures.js"></script>
 <script src="app-theme.js"></script>
 <script src="app-done-fix.js"></script>
+<style>
+.pause-awareness{max-width:420px;margin:12px auto 20px;padding:14px;text-align:center;border:1px solid #e5a14c;border-radius:14px;background:rgba(245,158,11,.09);color:inherit}
+.pause-awareness.active{border-color:#e66a52;background:rgba(230,106,82,.12)}
+.pause-awareness strong{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+.pause-awareness small{display:block;opacity:.8}
+</style>
+<script>
+/* Pause awareness is part of the existing page, with no extra files required. */
+(function(){
+  let total=0, pausedAt=null, count=0, previousMode=pomo.mode;
+  function current(){return total+(pausedAt===null?0:Math.max(0,Date.now()-pausedAt));}
+  function finish(){if(pausedAt!==null){total+=Math.max(0,Date.now()-pausedAt);pausedAt=null;}}
+  function clear(){total=0;pausedAt=null;count=0;}
+  const oldToggle=window.pomoToggle;
+  window.pomoToggle=function(){
+    const running=pomo.running, work=pomo.mode==='work';
+    oldToggle.apply(this,arguments);
+    if(work && running && !pomo.running){pausedAt=Date.now();count++;}
+    else if(work && !running && pomo.running)finish();
+    render();
+  };
+  const oldReset=window.pomoReset;
+  window.pomoReset=function(){oldReset.apply(this,arguments);clear();render();};
+  const oldMode=window.pomoSetMode;
+  window.pomoSetMode=function(){oldMode.apply(this,arguments);if(pomo.mode!==previousMode){clear();previousMode=pomo.mode;}render();};
+  function render(){
+    if(pomo.mode!==previousMode){clear();previousMode=pomo.mode;}
+    const display=document.getElementById('pomoDisplay');
+    if(!display)return;
+    let panel=document.getElementById('pauseAwareness');
+    if(!panel){panel=document.createElement('div');panel.id='pauseAwareness';panel.className='pause-awareness';panel.setAttribute('aria-label','Time spent paused');display.insertAdjacentElement('afterend',panel);}
+    panel.classList.toggle('active',pausedAt!==null);
+    panel.innerHTML='<span>'+(pausedAt!==null?'Paused: time slipping away':'Total time spent paused')+'</span><strong>'+fmtMS(current())+'</strong><small>'+count+' pause'+(count===1?'':'s')+' this focus session · '+(pausedAt!==null?'Resume to stop counting':'Planned breaks do not count')+'</small>';
+  }
+  setInterval(render,500);
+})();
+</script>
 </body></html>
