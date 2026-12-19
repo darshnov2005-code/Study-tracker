@@ -105,14 +105,14 @@
     } else if(!wasRunning && pomo.running){
       if(pomo.mode === "work") onPomoStart();
     }
-    refreshSessionUI();
+    rebuildSessionPanel();
   };
 
   var _reset = window.pomoReset;
   window.pomoReset = function(){
     if(typeof _reset === "function") _reset();
     resetSession();
-    refreshSessionUI();
+    rebuildSessionPanel();
   };
 
   var _complete = window.pomoComplete;
@@ -134,7 +134,7 @@
     sess.studiedMs = 0;
     sess.pauses = [];
     sess.sr = 0;
-    refreshSessionUI();
+    rebuildSessionPanel();
   };
 
   function sessionPanelHtml(){
@@ -149,7 +149,6 @@
     html += '<div class="stat"><small>Studied</small><b id="seatStudy">'+fmtHMS(study)+'</b></div>';
     html += '<div class="stat"><small>Paused</small><b id="seatPause">'+fmtHMS(pause)+'</b></div>';
     html += '</div>';
-
     html += '<h3 class="simple-h" style="margin-top:4px">Pause log</h3>';
     if(!sess.pauses.length){
       html += '<div class="empty" style="padding:12px">No pauses yet this sitting. Pause Pomodoro to log one.</div>';
@@ -172,6 +171,14 @@
     }
     html += '</div>';
     return html;
+  }
+
+  function rebuildSessionPanel(){
+    var panel = document.getElementById("sessionPanel");
+    if(!panel){ refreshSessionUI(); return; }
+    var wrap = document.createElement("div");
+    wrap.innerHTML = sessionPanelHtml();
+    panel.replaceWith(wrap.firstChild);
   }
 
   function refreshSessionUI(){
