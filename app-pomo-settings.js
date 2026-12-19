@@ -19,13 +19,16 @@
     pomo.workMin = d.work;
     pomo.shortMin = d.short;
     pomo.longMin = d.long;
-    if(!pomo.running && typeof pomoDurationMs === "function"){
-      pomo.leftMs = pomoDurationMs();
-    } else if(!pomo.running){
-      var ms = d.work * 60 * 1000;
-      if(pomo.mode === "short") ms = d.short * 60 * 1000;
-      if(pomo.mode === "long") ms = d.long * 60 * 1000;
-      pomo.leftMs = ms;
+    // Only reset countdown when fully idle (no partial focus progress)
+    var idle = !pomo.running && !pomo.tickStart && Number(pomo.elapsedWorkMs || 0) === 0;
+    if(idle){
+      if(typeof pomoDurationMs === "function") pomo.leftMs = pomoDurationMs();
+      else {
+        var ms = d.work * 60 * 1000;
+        if(pomo.mode === "short") ms = d.short * 60 * 1000;
+        if(pomo.mode === "long") ms = d.long * 60 * 1000;
+        pomo.leftMs = ms;
+      }
     }
   }
   function boot(){
