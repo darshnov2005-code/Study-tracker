@@ -1,8 +1,9 @@
 /**
- * Auto-log focus hours so refresh / sleep / leaving Timer cannot lose them.
+ * Auto-log completed focus hours; do NOT pause timer when switching tabs.
  */
 (function(){
   var PENDING_KEY = "ca-final-pending-hours-v1";
+  var TIMER_KEY = "ca-final-timer-persist-v1";
   var flushing = false;
 
   function now(){ return Date.now(); }
@@ -29,7 +30,6 @@
         m.subject = g.subject || m.subject;
         m.title = g.title || m.title;
         m.itemId = g.itemId || "";
-        m.markDone = !!g.markDone;
       } else if(typeof timerForm !== "undefined"){
         m.subject = timerForm.subject || "";
         m.type = timerForm.type || "Study";
@@ -41,7 +41,6 @@
       m.type = "Study";
       m.title = m.title && m.title !== "Lecture" ? m.title : "Focus session";
       m.itemId = "";
-      m.markDone = false;
     }
     if(!m.subject && typeof state !== "undefined" && state.subjects && state.subjects[0]){
       m.subject = state.subjects[0].id;
@@ -59,23 +58,6 @@
   }
   function writePending(list){
     try{ localStorage.setItem(PENDING_KEY, JSON.stringify(list || [])); }catch(e){}
-  }
-
-  function queuePending(hours, m, note){
-    if(hours < 0.02) return;
-    var list = readPending();
-    list.push({
-      id: "pend-"+now()+"-"+Math.random().toString(36).slice(2,6),
-      hours: Math.round(hours * 100) / 100,
-      subject: m.subject,
-      title: (m.title || "Focus session") + (note ? " ("+note+")" : ""),
-      type: m.type || "Study",
-      itemId: m.itemId || "",
-      date: (typeof iso === "function" && typeof today === "function") ? iso(today()) : new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"}),
-      time: (typeof timeNowIST === "function") ? timeNowIST() : new Date().toTimeString().slice(0,5),
-      source: "auto-pending"
-    });
-    writePending(list);
   }
 
   function commitEntry(entry){
@@ -132,64 +114,83 @@
     return n;
   }
 
-  function flushOpenWork(reason){
+  function persistTimerKeepRunning(){
+    try{
+      if(typeof pomo === "undefined") return;
+      var snap = {
+        savedAt: now(),
+        timerTab: typeof timerTab !== "undefined" ? timerTab : "pomo",
+        timerForm: typeof timerForm !== "undefined" ? {
+          subject: timerForm.subject || "",
+          type: timerForm.type || "Study",
+          lectureId: timerForm.lectureId || "",
+          topic: timerForm.topic || "",
+          markDone: !!timerForm.markDone
+        } : null,
+        pomo: {
+          mode: pomo.mode,
+          running: !!pomo.running,
+          leftMs: Number(pomo.leftMs || 0),
+          workMin: Number(pomo.workMin || 25),
+          shortMin: Number(pomo.shortMin || 5),
+          longMin: Number(pomo.longMin || 15),
+          cycles: Number(pomo.cycles || 0),
+          tickStart: pomo.tickStart || null,
+          elapsedWorkMs: Number(pomo.elapsedWorkMs || 0)
+        },
+        sw: typeof sw !== "undefined" ? {
+          running: !!sw.running,
+          elapsed: Number(sw.elapsed || 0),
+          start: sw.start || null
+        } : null,
+        session: window.__pomoSession || null
+      };
+      localStorage.setItem(TIMER_KEY, JSON.stringify(snap));
+    }catch(e){}
+  }
+
+  function logFinishedWork(reason){
     if(flushing) return false;
     if(typeof pomo === "undefined") return false;
+    if(pomo.mode !== "work") return false;
     flushing = true;
     try{
+      var full = Number(pomo.workMin || 25) * 60000;
       var ms = workMs();
+      if(Number(pomo.leftMs || 0) <= 0 || reason === "complete"){
+        ms = Math.max(ms, full);
+      }
       if(ms < 60000) return false;
       var hours = Math.round((ms / 3600000) * 100) / 100;
       var m = meta();
+      var day = (typeof iso === "function" && typeof today === "function") ? iso(today()) : "";
+      var logs = (state && state.studyLog) || [];
+      var already = logs.some(function(x){
+        return Math.abs(Number(x.hours) - hours) < 0.05 && String(x.date) === day &&
+          (x.source || "").indexOf("auto") === 0;
+      });
+      if(already) return false;
 
-      if(pomo.running && pomo.tickStart){
-        var spent = now() - Number(pomo.tickStart);
-        pomo.elapsedWorkMs = Number(pomo.elapsedWorkMs || 0) + Math.max(0, spent);
-        pomo.leftMs = Math.max(0, Number(pomo.leftMs || 0) - Math.max(0, spent));
-        pomo.running = false;
-        pomo.tickStart = null;
-      }
-
-      var ok = false;
-      try{
-        ok = commitEntry({
-          hours: hours,
-          subject: m.subject,
-          title: m.title,
-          type: m.type,
-          itemId: m.itemId,
-          date: (typeof iso === "function" && typeof today === "function") ? iso(today()) : undefined,
-          time: (typeof timeNowIST === "function") ? timeNowIST() : undefined,
-          source: "auto-"+reason
+      var ok = commitEntry({
+        hours: hours,
+        subject: m.subject,
+        title: m.title || "Pomodoro",
+        type: m.type,
+        itemId: m.itemId || "",
+        date: day || undefined,
+        time: typeof timeNowIST === "function" ? timeNowIST() : undefined,
+        source: "auto-"+reason
+      });
+      if(!ok){
+        var list = readPending();
+        list.push({
+          id: "pend-"+now(), hours: hours, subject: m.subject, title: m.title || "Pomodoro",
+          type: m.type, itemId: "", date: day, time: typeof timeNowIST === "function" ? timeNowIST() : "",
+          source: "auto-pending"
         });
-      }catch(e){ ok = false; }
-
-      if(!ok) queuePending(hours, m, reason);
-
+        writePending(list);
+      }
       pomo.elapsedWorkMs = 0;
-      if(pomo.mode === "work" && Number(pomo.leftMs || 0) <= 0){
-        pomo.leftMs = Number(pomo.workMin || 25) * 60000;
-      }
-
-      try{
-        var KEY = "ca-final-timer-persist-v1";
-        var raw = localStorage.getItem(KEY);
-        if(raw){
-          var data = JSON.parse(raw);
-          if(data && data.pomo){
-            data.pomo.elapsedWorkMs = 0;
-            data.pomo.running = false;
-            data.pomo.tickStart = null;
-            data.pomo.leftMs = pomo.leftMs;
-            data.savedAt = now();
-            localStorage.setItem(KEY, JSON.stringify(data));
-          }
-        }
-      }catch(e){}
-
-      if(typeof toast === "function"){
-        toast(ok ? ("Auto-logged "+hours+"h") : "Hours queued — will retry");
-      }
       return true;
     } finally {
       flushing = false;
@@ -199,33 +200,10 @@
   var _complete = window.pomoComplete;
   window.pomoComplete = function(){
     var wasWork = typeof pomo !== "undefined" && pomo.mode === "work";
-    var ms = wasWork ? Math.max(workMs(), Number(pomo.workMin || 25) * 60000) : 0;
     if(typeof _complete === "function") _complete.apply(this, arguments);
-    if(wasWork && ms >= 60000){
-      try{
-        var hours = Math.round((ms / 3600000) * 100) / 100;
-        var logs2 = (state && state.studyLog) || [];
-        var day = typeof iso === "function" ? iso(today()) : "";
-        var recent = logs2.filter(function(x){
-          return Math.abs(Number(x.hours) - hours) < 0.05 && String(x.date) === day;
-        });
-        if(!recent.length){
-          var m = meta();
-          commitEntry({
-            hours: hours,
-            subject: m.subject,
-            title: m.title || "Pomodoro",
-            type: m.type,
-            itemId: "",
-            source: "auto-complete",
-            date: day || undefined,
-            time: typeof timeNowIST === "function" ? timeNowIST() : undefined
-          });
-          if(typeof toast === "function") toast("Logged "+hours+"h from completed focus");
-        }
-      }catch(e){}
+    if(wasWork){
+      setTimeout(function(){ logFinishedWork("complete"); flushPendingQueue(); }, 0);
     }
-    flushPendingQueue();
   };
 
   setInterval(function(){
@@ -235,53 +213,48 @@
         var left = Number(pomo.leftMs || 0) - (now() - Number(pomo.tickStart));
         if(left <= 0){
           if(typeof pomoComplete === "function") pomoComplete();
-          else flushOpenWork("timer-end");
         }
       }
       flushPendingQueue();
     }catch(e){}
   }, 1000);
 
-  function onHide(){
-    try{
-      flushOpenWork("page-hide");
-      flushPendingQueue();
-    }catch(e){}
-  }
-
   document.addEventListener("visibilitychange", function(){
-    if(document.visibilityState === "hidden") onHide();
-    else {
-      flushPendingQueue();
+    if(document.visibilityState === "hidden"){
+      persistTimerKeepRunning();
+    } else {
       try{
         if(typeof pomo !== "undefined" && pomo.running && pomo.tickStart){
           var left = Number(pomo.leftMs||0) - (now() - Number(pomo.tickStart));
           if(left <= 0 && typeof pomoComplete === "function") pomoComplete();
+          else if(typeof timerUpdateChrome === "function") timerUpdateChrome();
         }
       }catch(e){}
+      flushPendingQueue();
     }
   });
-  window.addEventListener("pagehide", onHide);
-  window.addEventListener("beforeunload", onHide);
 
-  function afterRestoreFlush(){
+  function onUnload(){
+    persistTimerKeepRunning();
     try{
-      flushPendingQueue();
-      if(typeof pomo === "undefined") return;
-      var ms = workMs();
-      if(!pomo.running && Number(pomo.leftMs||0) <= 0 && ms >= 60000){
-        flushOpenWork("after-restore");
-        pomo.leftMs = Number(pomo.workMin||25)*60000;
+      if(typeof pomo !== "undefined" && pomo.mode === "work"){
+        var left = pomo.running && pomo.tickStart
+          ? Number(pomo.leftMs||0) - (now() - Number(pomo.tickStart))
+          : Number(pomo.leftMs||0);
+        if(left <= 0) logFinishedWork("unload-complete");
       }
     }catch(e){}
   }
-  setTimeout(afterRestoreFlush, 300);
-  setTimeout(afterRestoreFlush, 1200);
+  window.addEventListener("pagehide", onUnload);
+  window.addEventListener("beforeunload", onUnload);
+
+  setTimeout(flushPendingQueue, 400);
+  setTimeout(flushPendingQueue, 1500);
 
   window.flushStudyHoursNow = function(){
-    var a = flushOpenWork("manual");
-    var b = flushPendingQueue();
+    logFinishedWork("manual");
+    flushPendingQueue();
     if(typeof render === "function") render();
-    if(typeof toast === "function") toast(a || b ? "Hours flushed" : "Nothing to log (<1 min)");
+    if(typeof toast === "function") toast("Hours check done");
   };
 })();
