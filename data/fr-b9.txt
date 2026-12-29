@@ -159,38 +159,40 @@
 75|75_1_Consolidation|7252|Consolidation
 75|75_2_Consolidation|3450|Consolidation
 75|75_3_Consolidation|6729|Consolidation
-76|76_1_Consolidation|5800|Consolidation
-76|76_2_Consolidation|4000|Consolidation
-77|77_1_Consolidation|6500|Consolidation
-77|77_2_Consolidation|4200|Consolidation
-78|78_1_Consolidation|7000|Consolidation
-78|78_2_Consolidation|3800|Consolidation
-79|79_1_IND AS 28 Investments in Associates|6000|IND AS 28 Investments in Associates
-79|79_2_IND AS 28 Investments in Associates|4000|IND AS 28 Investments in Associates
-80|80_1_IND AS 28 Investments in Associates|6500|IND AS 28 Investments in Associates
-80|80_2_IND AS 28 Investments in Associates|4200|IND AS 28 Investments in Associates
-81|81_1_IND AS 111 Joint Arrangements|6200|IND AS 111 Joint Arrangements
-81|81_2_IND AS 111 Joint Arrangements|4100|IND AS 111 Joint Arrangements
-82|82_1_IND AS 111 Joint Arrangements|6800|IND AS 111 Joint Arrangements
-82|82_2_IND AS 111 Joint Arrangements|3900|IND AS 111 Joint Arrangements
-83|83_1_IND AS 111 Joint Arrangements|6400|IND AS 111 Joint Arrangements
-83|83_2_IND AS 111 Joint Arrangements|4300|IND AS 111 Joint Arrangements
-84|84_1_IND AS 19 Employee Benefits|7000|IND AS 19 Employee Benefits
-84|84_2_IND AS 19 Employee Benefits|4500|IND AS 19 Employee Benefits
-85|85_1_IND AS 19 Employee Benefits|6600|IND AS 19 Employee Benefits
-85|85_2_IND AS 19 Employee Benefits|4100|IND AS 19 Employee Benefits
-86|86_1_IND AS 19 Employee Benefits|7200|IND AS 19 Employee Benefits
-86|86_2_IND AS 19 Employee Benefits|3800|IND AS 19 Employee Benefits
-87|87_1_IND AS 21 Foreign Exchange|6800|IND AS 21 Foreign Exchange
-87|87_2_IND AS 21 Foreign Exchange|4200|IND AS 21 Foreign Exchange
-88|88_1_IND AS 21 Foreign Exchange|7100|IND AS 21 Foreign Exchange
-88|88_2_IND AS 21 Foreign Exchange|3900|IND AS 21 Foreign Exchange
-89|89_1_IND AS 21 Foreign Exchange|6500|IND AS 21 Foreign Exchange
-89|89_2_IND AS 21 Foreign Exchange|4300|IND AS 21 Foreign Exchange
-90|90_1_IND AS 37 Provisions Contingent|6900|IND AS 37 Provisions Contingent
-90|90_2_IND AS 37 Provisions Contingent|4100|IND AS 37 Provisions Contingent
-91|91_1_IND AS 37 Provisions Contingent|6700|IND AS 37 Provisions Contingent
-91|91_2_IND AS 37 Provisions Contingent|4400|IND AS 37 Provisions Contingent
+76|76_1_Consolidation|3816|Consolidation
+76|76_2_Consolidation|3102|Consolidation
+77|77_1_JV & Associates|7012|JV & Associates
+77|77_2_JV & Associates|3616|JV & Associates
+78|78_1_JV & Associates|6547|JV & Associates
+78|78_2_JV & Associates|3705|JV & Associates
+79|79_1_JV & Associates|6497|JV & Associates
+79|79_2_JV & Associates|4152|JV & Associates
+80|80_1_JV & Associates|5751|JV & Associates
+80|80_2_JV & Associates|1553|JV & Associates
+80|80_3_IND AS 21 Forex|2813|IND AS 21 Forex
+81|81_1_IND AS 21 Forex|6463|IND AS 21 Forex
+81|81_2_IND AS 21 Forex|4264|IND AS 21 Forex
+82|82_1_IND AS 21 Forex|9404|IND AS 21 Forex
+82|82_2_IND AS 21 Forex|6432|IND AS 21 Forex
+83|83_1_IND AS 115 Revenue|6601|IND AS 115 Revenue
+83|83_2_IND AS 115 Revenue|4192|IND AS 115 Revenue
+84|84_1_IND AS 115 Revenue|6352|IND AS 115 Revenue
+84|84_2_IND AS 115 Revenue|5572|IND AS 115 Revenue
+85|85_1_IND AS 115 Revenue|6784|IND AS 115 Revenue
+85|85_2_IND AS 115 Revenue|4216|IND AS 115 Revenue
+86|86_1_IND AS 115 Revenue|6062|IND AS 115 Revenue
+86|86_2_IND AS 115 Revenue|4126|IND AS 115 Revenue
+87|87_1_IND AS 115 Revenue|6701|IND AS 115 Revenue
+87|87_2_IND AS 115 Revenue|4244|IND AS 115 Revenue
+88|88_1_IND AS 115 Revenue|6774|IND AS 115 Revenue
+88|88_2_IND AS 115 Revenue|6432|IND AS 115 Revenue
+89|89_1_IND AS 115 Revenue|5499|IND AS 115 Revenue
+89|89_2_IND AS 19 Employee Benefits|2826|IND AS 19 Employee Benefits
+89|89_3_IND AS 19 Employee Benefits|7861|IND AS 19 Employee Benefits
+90|90_1_IND AS 19 Employee Benefits|6490|IND AS 19 Employee Benefits
+90|90_2_IND AS 19 Employee Benefits|4136|IND AS 19 Employee Benefits
+91|91_1_IND AS 19 Employee Benefits|8672|IND AS 19 Employee Benefits
+91|91_2_IND AS 37 Provisions Contingent|2314|IND AS 37 Provisions Contingent
 92|92_1_IND AS 37 Provisions Contingent|7000|IND AS 37 Provisions Contingent
 92|92_2_IND AS 37 Provisions Contingent|4420|IND AS 37 Provisions Contingent
 93|93_1_IND AS 37 Provisions Contingent|5256|IND AS 37 Provisions Contingent
