@@ -20,7 +20,6 @@
 11|11_1_Valuation of Securities|8021|Valuation of Securities
 11|11_2_Valuation of Securities|7334|Valuation of Securities
 12|12_1_Valuation of Securities|6548|Valuation of Securities
-12|12_1_Valuation of Securities|3799|Valuation of Securities
 13|13_1_Valuation of Securities|6711|Valuation of Securities
 13|13_2_Valuation of Securities|3826|Valuation of Securities
 14|14_1_Mergers|6211|Mergers
@@ -67,6 +66,7 @@
 34|34_2_Business Valuation|3969|Business Valuation
 35|35_1_Business Valuation|6952|Business Valuation
 35|35_2_Business Valuation|3764|Business Valuation
+36|36_Theory_Startup_Securitization|10171|Theory Startup Securitization
 37|37_1_Adv Capital Budgeting|7292|Adv Capital Budgeting
 37|37_2_Adv Capital Budgeting|8110|Adv Capital Budgeting
 38|38_1_Adv Capital Budgeting|7011|Adv Capital Budgeting
@@ -102,7 +102,10 @@
 53|53_2_Forex|4149|Forex
 54|54_1_Forex|6709|Forex
 54|54_2_Forex|3761|Forex
+55|55_1_International Financial|5893|International Financial
 55|55_2_International Financial|3939|International Financial
+56|56_1_International Financial|5639|International Financial
+56|56_2_International Financial|5120|International Financial
 57|57_1_International Financial|6017|International Financial
 57|57_2_International Financial|3936|International Financial
 58|58_1_International Financial|5723|International Financial
@@ -116,6 +119,7 @@
 62|62_2_Derivatives|3429|Derivatives
 63|63_1_Derivatives|5588|Derivatives
 63|63_2_Derivatives|3628|Derivatives
+64|64_Theory_Part2|6335|Theory Part 2
 65|65_1_Derivatives|5374|Derivatives
 65|65_2_Derivatives|4809|Derivatives
 66|66_1_Derivatives|6225|Derivatives
