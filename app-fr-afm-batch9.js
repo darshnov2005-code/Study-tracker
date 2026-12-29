@@ -1,12 +1,10 @@
 /**
  * FULL REPLACE of FR + AFM lectures from Batch 9 TOC PDFs.
  * No merge of old progress — user will re-tick Done.
- * FLAG forces one-time hard replace.
+ * FLAG v2 forces re-run after data file fixes.
  */
 (function(){
-  var FLAG = "ca-final-fr-afm-full-replace-v1";
-  var FR_RAW = "SEE_FILE";
-  var AFM_RAW = "SEE_FILE";
+  var FLAG = "ca-final-fr-afm-full-replace-v2";
   function parse(raw, subject){
     return String(raw||"").split("\n").filter(Boolean).map(function(line, idx){
       var p = line.split("|");
@@ -68,11 +66,18 @@
       var frText = "";
       var afmText = "";
       try {
-        frText = await fetch("data/fr-b9.txt").then(function(r){ return r.ok ? r.text() : ""; });
-        afmText = await fetch("data/afm-b9.txt").then(function(r){ return r.ok ? r.text() : ""; });
+        frText = await fetch("data/fr-b9.txt?v=2").then(function(r){ return r.ok ? r.text() : ""; });
+        afmText = await fetch("data/afm-b9.txt?v=2").then(function(r){ return r.ok ? r.text() : ""; });
       } catch(e) {}
-      if(!frText) frText = FR_RAW;
-      if(!afmText) afmText = AFM_RAW;
+
+      if(!frText || frText.trim().length < 100){
+        console.warn("[batch9-full] FR data missing");
+        return;
+      }
+      if(!afmText || afmText.trim().length < 100){
+        console.warn("[batch9-full] AFM data missing");
+        return;
+      }
 
       var fr = parse(frText, "FR");
       var afm = parse(afmText, "AFM");
@@ -84,7 +89,7 @@
 
       localStorage.setItem(FLAG, "1");
       console.log("[batch9-full] FR:", n1, "AFM:", n2);
-      if(typeof toast === "function") toast("FR " + n1 + " + AFM " + n2 + " lectures replaced (Batch 9). Re-tick Done as needed.");
+      if(typeof toast === "function") toast("FR " + n1 + " + AFM " + n2 + " lectures fully replaced (Batch 9). Re-tick Done as needed.");
       if(typeof render === "function") try { render(); } catch(e) {}
       if(typeof study === "function") try { study(); } catch(e) {}
     } catch(e) {
@@ -93,9 +98,9 @@
   }
 
   if(document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function(){ setTimeout(run, 500); });
+    document.addEventListener("DOMContentLoaded", function(){ setTimeout(run, 600); });
   } else {
-    setTimeout(run, 500);
+    setTimeout(run, 600);
   }
 
   window.reloadBatch9Full = function(){
