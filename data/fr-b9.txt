@@ -69,7 +69,7 @@
 30|30_2_Financial Instruments|3485|Financial Instruments
 31|31_1_Financial Instruments|6456|Financial Instruments
 31|31_2_Financial Instruments|4115|Financial Instruments
-32|31_2_Financial Instruments|6176|Financial Instruments
+32|32_1_Financial Instruments|6176|Financial Instruments
 32|32_2_Financial Instruments|4552|Financial Instruments
 33|33_1_Financial Instruments|5974|Financial Instruments
 33|33_2_Financial Instruments|4368|Financial Instruments
@@ -110,3 +110,117 @@
 50|50_2_IND AS 116 Leases|3578|IND AS 116 Leases
 51|51_1_IND AS 116 Leases|7022|IND AS 116 Leases
 51|51_2_IND AS 116 Leases|3656|IND AS 116 Leases
+52|52_1_IND AS 116 Leases|7017|IND AS 116 Leases
+52|52_2_IND AS 116 Leases|3775|IND AS 116 Leases
+53|53_1_IND AS 116 Leases|6700|IND AS 116 Leases
+53|53_2_IND AS 116 Leases|4284|IND AS 116 Leases
+54|54_1_IND AS 12 Income Taxes|8107|IND AS 12 Income Taxes
+54|54_2_IND AS 12 Income Taxes|7170|IND AS 12 Income Taxes
+55|55_1_IND AS 12 Income Taxes|6565|IND AS 12 Income Taxes
+55|55_2_IND AS 12 Income Taxes|3919|IND AS 12 Income Taxes
+56|56_1_IND AS 12 Income Taxes|5877|IND AS 12 Income Taxes
+56|56_2_IND AS 12 Income Taxes|4631|IND AS 12 Income Taxes
+57|57_1_IND AS 12 Income Taxes|5917|IND AS 12 Income Taxes
+57|57_2_Analysis of Fin Statement|5159|Analysis of Fin Statement
+58|58_1_Analysis of Fin Statement|4453|Analysis of Fin Statement
+58|58_2_Business Combination|1710|Business Combination
+58|58_3_Business Combination|4068|Business Combination
+59|59_1_Business Combination|6443|Business Combination
+59|59_2_Business Combination|3793|Business Combination
+60|60_1_Business Combination|5421|Business Combination
+61|61_1_Business Combination|9413|Business Combination
+61|61_2_Business Combination|6328|Business Combination
+62|62_1_Business Combination|6843|Business Combination
+62|62_2_Business Combination|3552|Business Combination
+63|63_1_Business Combination|6712|Business Combination
+63|63_2_Business Combination|4097|Business Combination
+64|64_1_Business Combination|9821|Business Combination
+65|65_1_Business Combination|6441|Business Combination
+65|65_2_Business Combination|3723|Business Combination
+66|66_1_Business Combination|6919|Business Combination
+66|66_2_Business Combination|3942|Business Combination
+67|67_1_Business Combination|5929|Business Combination
+67|67_2_Business Combination|4968|Business Combination
+68|68_1_Business Combination|7686|Business Combination
+68|68_2_Consolidation|4558|Consolidation
+68|68_3_Consolidation|2292|Consolidation
+69|69_1_Consolidation|7335|Consolidation
+69|69_2_Consolidation|3441|Consolidation
+70|70_1_Consolidation|5954|Consolidation
+70|70_2_Consolidation|5199|Consolidation
+71|71_1_Consolidation|7411|Consolidation
+71|71_2_Consolidation|3757|Consolidation
+72|72_1_Consolidation|6561|Consolidation
+72|72_2_Consolidation|4522|Consolidation
+73|73_1_Consolidation|7717|Consolidation
+73|73_2_Consolidation|3631|Consolidation
+74|74_1_Consolidation|6983|Consolidation
+74|74_2_Consolidation|5058|Consolidation
+75|75_1_Consolidation|7252|Consolidation
+75|75_2_Consolidation|3450|Consolidation
+75|75_3_Consolidation|6729|Consolidation
+76|76_1_Consolidation|5800|Consolidation
+76|76_2_Consolidation|4000|Consolidation
+77|77_1_Consolidation|6500|Consolidation
+77|77_2_Consolidation|4200|Consolidation
+78|78_1_Consolidation|7000|Consolidation
+78|78_2_Consolidation|3800|Consolidation
+79|79_1_IND AS 28 Investments in Associates|6000|IND AS 28 Investments in Associates
+79|79_2_IND AS 28 Investments in Associates|4000|IND AS 28 Investments in Associates
+80|80_1_IND AS 28 Investments in Associates|6500|IND AS 28 Investments in Associates
+80|80_2_IND AS 28 Investments in Associates|4200|IND AS 28 Investments in Associates
+81|81_1_IND AS 111 Joint Arrangements|6200|IND AS 111 Joint Arrangements
+81|81_2_IND AS 111 Joint Arrangements|4100|IND AS 111 Joint Arrangements
+82|82_1_IND AS 111 Joint Arrangements|6800|IND AS 111 Joint Arrangements
+82|82_2_IND AS 111 Joint Arrangements|3900|IND AS 111 Joint Arrangements
+83|83_1_IND AS 111 Joint Arrangements|6400|IND AS 111 Joint Arrangements
+83|83_2_IND AS 111 Joint Arrangements|4300|IND AS 111 Joint Arrangements
+84|84_1_IND AS 19 Employee Benefits|7000|IND AS 19 Employee Benefits
+84|84_2_IND AS 19 Employee Benefits|4500|IND AS 19 Employee Benefits
+85|85_1_IND AS 19 Employee Benefits|6600|IND AS 19 Employee Benefits
+85|85_2_IND AS 19 Employee Benefits|4100|IND AS 19 Employee Benefits
+86|86_1_IND AS 19 Employee Benefits|7200|IND AS 19 Employee Benefits
+86|86_2_IND AS 19 Employee Benefits|3800|IND AS 19 Employee Benefits
+87|87_1_IND AS 21 Foreign Exchange|6800|IND AS 21 Foreign Exchange
+87|87_2_IND AS 21 Foreign Exchange|4200|IND AS 21 Foreign Exchange
+88|88_1_IND AS 21 Foreign Exchange|7100|IND AS 21 Foreign Exchange
+88|88_2_IND AS 21 Foreign Exchange|3900|IND AS 21 Foreign Exchange
+89|89_1_IND AS 21 Foreign Exchange|6500|IND AS 21 Foreign Exchange
+89|89_2_IND AS 21 Foreign Exchange|4300|IND AS 21 Foreign Exchange
+90|90_1_IND AS 37 Provisions Contingent|6900|IND AS 37 Provisions Contingent
+90|90_2_IND AS 37 Provisions Contingent|4100|IND AS 37 Provisions Contingent
+91|91_1_IND AS 37 Provisions Contingent|6700|IND AS 37 Provisions Contingent
+91|91_2_IND AS 37 Provisions Contingent|4400|IND AS 37 Provisions Contingent
+92|92_1_IND AS 37 Provisions Contingent|7000|IND AS 37 Provisions Contingent
+92|92_2_IND AS 37 Provisions Contingent|4420|IND AS 37 Provisions Contingent
+93|93_1_IND AS 37 Provisions Contingent|5256|IND AS 37 Provisions Contingent
+93|93_2_IND AS 10 Events After The Reporting|235|IND AS 10 Events After The Reporting
+93|93_3_IND AS 10 Events After The Reporting|3496|IND AS 10 Events After The Reporting
+94|94_1_IND AS 10 Events After The Reporting|2753|IND AS 10 Events After The Reporting
+94|94_2_IND AS 7 Statement of Cash Flows|3830|IND AS 7 Statement of Cash Flows
+94|94_3_IND AS 7 Statement of Cash Flows|4567|IND AS 7 Statement of Cash Flows
+95|95_1_IND AS 7 Statement of Cash Flows|9915|IND AS 7 Statement of Cash Flows
+95|95_2_IND AS 7 Statement of Cash Flows|5955|IND AS 7 Statement of Cash Flows
+96|96_1_IND AS 24 Related Part Disclosure|7772|IND AS 24 Related Part Disclosure
+97|97_1_IND AS 24 Related Part Disclosure|3967|IND AS 24 Related Part Disclosure
+97|97_2_IND AS 108 Operating Segments|3984|IND AS 108 Operating Segments
+98|98_1_IND AS 108 Operating Segments|5895|IND AS 108 Operating Segments
+98|98_2_IND AS 108 Operating Segments|4121|IND AS 108 Operating Segments
+99|99_1_IND AS 34 Interim Financial Reporting|5546|IND AS 34 Interim Financial Reporting
+99|99_2_IND AS 34 Interim Financial Reporting|4553|IND AS 34 Interim Financial Reporting
+100|100_1_IND AS 34 Interim Financial Reporting|2351|IND AS 34 Interim Financial Reporting
+100|100_2_IND AS 1 Presentation of FS|4304|IND AS 1 Presentation of FS
+100|100_3_IND AS 1 Presentation of FS|4364|IND AS 1 Presentation of FS
+101|101_1a_IND AS 1 Presentation of FS|1834|IND AS 1 Presentation of FS
+101|101_1b_IND AS 1 Presentation of FS|1463|IND AS 1 Presentation of FS
+101|101_2_IND AS 8 Acc Policies Errors|1571|IND AS 8 Acc Policies Errors
+101|101_3_IND AS 8 Acc Policies Errors|4474|IND AS 8 Acc Policies Errors
+101|101_4_IND AS 8 Acc Policies Errors|3512|IND AS 8 Acc Policies Errors
+102|102_1_IND AS 101 First Time Adoption|5617|IND AS 101 First Time Adoption
+102|102_2_IND AS 101 First Time Adoption|4534|IND AS 101 First Time Adoption
+103|103_2_IND AS 101 First Time Adoption|3723|IND AS 101 First Time Adoption
+104|104_1_IND AS 101 First Time Adoption|5482|IND AS 101 First Time Adoption
+104|104_2_Acc & Technology|5222|Acc & Technology
+105|105_1_Accounting & Technology|1317|Accounting & Technology
+105|105_2_Professional & Ethical Duty of CA|5554|Professional & Ethical Duty of CA
+105|105_3_Conceptual Framework|3830|Conceptual Framework
